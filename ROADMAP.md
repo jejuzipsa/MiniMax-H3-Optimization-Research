@@ -8,12 +8,15 @@
 - [x] Record G3 complete one-minute performance result and failed quality criterion.
 - [x] G4: record completed 4B Vision-configured run; strict A/B and quality acceptance not established.
 - [x] G5: audit TextMemory clone conflict; prepare narrow patch and pass six CPU contract tests.
-- [ ] G5: apply safely on operator PC, enable TextMemory, validate with short matched bypass control.
+- [x] G5: install on operator PC and pass four CPU contract tests.
+- [ ] G5: restart, enable TextMemory, validate with short matched bypass control.
 - [ ] Separate first-frame fixed-outfit prompt test; verify no invented motion.
-- [ ] G6: isolate reference-angle influence on source motion.
+- [ ] G6: evaluate H3 Memory Optimization alone with dense attention (Zironic/H3-Optimizations); no residency limiter.
 - [ ] G7: isolate history-related quality drift.
-- [ ] G8: compare Director Cut Studio's long-duration processing approach.
-- [ ] G9: if necessary, evaluate 9B INT8 Vision.
+- [ ] G8: isolate reference-angle influence on source motion.
+- [ ] G9: compare sparse attention separately, with quality checks.
+- [ ] G10: evaluate 4–6 step Turbo separately.
+- [ ] Later: compare Director Cut Studio and, if necessary, 9B INT8 Vision.
 
 ## After current test
 - [ ] Quantify conditioning lengths, vision tokens and memory footprint.

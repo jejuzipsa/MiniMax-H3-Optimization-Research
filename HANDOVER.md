@@ -1,24 +1,24 @@
-# Research handover — 2026-11-29 (KST)
+# Research handover — 2026-11-30 (KST)
 
 Read this document first when resuming the investigation. Then read the linked experiment and topic files. This is the current state, not a request to reinstall or reset the environment.
 
 ## Active experiment: G5 — experimental TextMemory compatibility
 
-G3 finished successfully (performance), but failed qualitative acceptance. The operator has already pulled Plato's Key from bc22f5b to f48530f (fast-forward) and selected the new experimental 4B Vision key. G4 completed in 5h43m51s, all 12 windows and 96 steps, but W3 stalled and the operator reported unwanted motion and progressive contrast/texture drift. A narrow G5 TextMemory compatibility patch is prepared and CPU-tested; it has not been applied to the operator's PC. See [G4](experiments/G4.md) and [G5](experiments/G5.md).
+G3 finished successfully (performance), but failed qualitative acceptance. The operator has already pulled Plato's Key from bc22f5b to f48530f (fast-forward) and selected the new experimental 4B Vision key. G4 completed in 5h43m51s, all 12 windows and 96 steps, but W3 stalled and the operator reported unwanted motion and progressive contrast/texture drift. The G5 TextMemory compatibility patch was successfully installed on the operator's PC on Nov 30; original hash matched, backup retained, and all four installer CPU tests passed. GPU validation remains pending. See [G4](experiments/G4.md) and [G5](experiments/G5.md).
 
 Current intended configuration:
 - Windows 11, Ryzen 5 7600X, RTX 4070 12 GB, RAM 64 GB; ComfyUI 0.46.0, AIMDO 0.6.1, Kitchen 0.2.41, Python 3.12.10, Torch 2.14.1+cu130.
 - DynamicVRAM on, compiler on, Fast Disk on, pinned memory on, async weight offload default 2 streams, --cache-ram 16.
 - Qwen3.5 4B BF16 base, CLIPLoader type stable_diffusion (known working G3 setup).
 - G4 key: minimax_h3_32b_pk_lora_vision_qwen3.5_4b.safetensors under models/clip_projections; strength 1, apply_to_pooled false, inject_token0_sink true. The custom node update is also a changed variable.
-- H3RelayTextMemory is currently bypassed. For G5 only, after verified patch application, enable it directly after Plato's Key and before native H3 ReferenceToVideo. H3RelaySamplingMemory remains active, 14 GiB.
+- H3RelayTextMemory is currently bypassed. After restarting ComfyUI, enable it directly after Plato's Key and before native H3 ReferenceToVideo. H3RelaySamplingMemory remains active, 14 GiB.
 - Main H3 checkpoint, VAE, active turbo and character-swap LoRAs unchanged. 768 preset, 736 x 1344 for tested source, 24 fps, window 124, history 18, 8 steps, CFG 1, denoise 1, er_sde / normal, video/audio sigma shifts 12/3.
 - SAM3 track threshold restored to 0.50; initial detect threshold 0.35, refinement 2, max_objects 1, detect_interval 1. Preview limit 24, expansion 24 px, allow_empty_masks false.
 - Use the integrated workflow, not the previously rejected standalone tracking workflow.
 
 ## Next action
 
-Apply the audited G5 patch only to text_memory.py; preserve the mask patch. Start with a short authorized generic editing test of 5–10 seconds, with a matching bypass control, fixed source, references, prompt and seed. Keep G4 settings otherwise unchanged. Check the preservation log and the before/after release logs, 5120-wide conditioning and vision tags if observable. No GPU validation yet. Only after compatibility passes consider a 40–60 second comparison.
+G5 is already installed; do not reapply. Restart ComfyUI, enable TextMemory, and preserve the mask patch. Start with a short authorized generic editing test of 5–10 seconds, with a matching bypass control, fixed source, references, prompt and seed. Keep G4 settings otherwise unchanged. Check the preservation log and the before/after release logs, 5120-wide conditioning and vision tags if observable. No GPU validation yet. Only after compatibility passes consider a 40–60 second comparison.
 
 Collect events.jsonl, gpu.csv, aimdo.jsonl, summary.json and the console. Record source and prepared frame counts, per-window timings, actual memory requests, conditioning sequence lengths if observable, compiler counters, mask recovery and qualitative outcomes. Inspect output at 3, 20 and 40 seconds plus window boundaries. Do not interrupt solely because the GUI shows an old error row; verify current console and event run ID.
 
@@ -36,7 +36,7 @@ Collect events.jsonl, gpu.csv, aimdo.jsonl, summary.json and the console. Record
 
 ## Non-destructive rules
 
-Never reset the H3 Relay repository or overwrite local modifications. Original H3 Relay HEAD e2a7665 (2.0.1), local allow_empty_masks change and bounded preview patch retained. Many dirty files were CRLF-only, not necessarily substantive edits. Preview patch was already applied and reverse-check passed; subsequent workflow contains its 24-frame widget and runs. Never apply it twice. G5 TextMemory patch prepared, six CPU contract tests passed, no operator-PC application confirmed. No git reset. Installer accepts only the audited LF-normalized baseline; unknown local edits must be reconciled manually. Preserve original and working workflow JSON separately.
+Never reset the H3 Relay repository or overwrite local modifications. Original H3 Relay HEAD e2a7665 (2.0.1), local allow_empty_masks change and bounded preview patch retained. Many dirty files were CRLF-only, not necessarily substantive edits. Preview patch was already applied and reverse-check passed; subsequent workflow contains its 24-frame widget and runs. Never apply it twice. G5 TextMemory patch installed on operator PC; four installer CPU contract tests passed. Original backup retained. GPU validation pending. No git reset. Installer accepts only the audited LF-normalized baseline; unknown local edits must be reconciled manually. Preserve original and working workflow JSON separately.
 
 Use PowerShell, not CMD. Do not update the entire ComfyUI installation merely because a release exists. No unvalidated residency limiter or separate AIMDO probe should be installed. The integrated observer is v1.3.0. Local raw logs retain five days; preserve selected logs separately before expiry. Avoid sending private media, prompts or machine-specific paths to public GitHub.
 

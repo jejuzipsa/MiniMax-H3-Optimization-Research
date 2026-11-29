@@ -1,5 +1,10 @@
 # Research changelog
 
+## 2026-11-30 — G5 installation confirmed
+- Operator PowerShell installer matched original SHA256, applied only text_memory.py, retained backup and passed all four CPU contract tests.
+- Restart and real-model GPU validation pending; no performance claims yet.
+- Next optimization candidate: H3 Memory Optimization (dense attention); keep separate from sparse attention and step-count experiments.
+
 ## 2026-11-29 — G4 results and G5 patch candidate
 - G4 completed 12 windows / 96 steps in 5h43m51s. Severe W3 slowdown recurred; visual drift and unwanted motion remain.
 - Recomputed G4 telemetry from event and GPU logs; source mask recovery count zero.
