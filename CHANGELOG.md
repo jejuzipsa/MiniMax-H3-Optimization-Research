@@ -1,0 +1,19 @@
+# Research changelog
+
+## 2026-11-29 — initial public documentation
+- Archived November 25–29 research in English; preserved observations, failures and open questions.
+- G3 completed 12 windows and 96 steps; derived metrics published; quality failure retained.
+- G4 configured: 4B Vision key and Plato node update bc22f5b → f48530f; no results yet.
+- Documented unintended garment transition and first-frame state prompt experiment.
+- Published handover, roadmap, audit and experiment register.
+- Raw media, raw logs, actual workflow JSON, package source and upstream patch are withheld from initial public snapshot for privacy and licensing review.
+
+## 2026-11-26–28 — local research
+- Bounded preview patch applied; integrated diagnostics upgraded to 1.3.0.
+- E1–E3 compared memory estimates, F1/F2 offload streams, G1 AIMDO 0.6.1, G2 tracking threshold.
+- G2 input link repaired; G3 text projection dimension issue isolated to clone interaction and bypassed.
+- G3 completed overnight; no claim of solved root cause.
+
+## 2026-11-25–26 — baseline
+- A–D: baseline, compiler-off, Fast Disk-off, cache-none.
+- Identified repeated low-power/high-utilization/high-RX signature; no tested flag reliably solved it.
