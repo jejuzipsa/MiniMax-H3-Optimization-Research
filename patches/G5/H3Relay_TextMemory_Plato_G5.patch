@@ -1,0 +1,36 @@
+diff --git a/h3_relay/text_memory.py b/h3_relay/text_memory.py
+--- a/h3_relay/text_memory.py
++++ b/h3_relay/text_memory.py
+@@ -7,8 +7,30 @@
+     # inactive VAEs before Qwen's activation peak, then Qwen before diffusion.
+     if management.vram_state == management.VRAMState.HIGH_VRAM:
+         return clip
+-    result = clip.clone()
+-    encode = result.encode_from_tokens_scheduled
++    # Plato's Key (f48530f) installs three instance-level closures which
++    # capture the same patched CLIP, including per-tokenization vision state.
++    # CLIP.clone() discards these closures. Keep their original owner and
++    # patcher; only add a scheduled-encoding wrapper on a shallow copy.
++    # This path is scoped to the audited adapter and direct native H3 use.
++    methods = vars(clip)
++    plato_names = {
++        "tokenize": "_wrapped_tokenize",
++        "encode_from_tokens": "_wrapped_enc",
++        "encode_from_tokens_scheduled": "_wrapped_sched",
++    }
++    if all(callable(methods.get(name)) and
++           getattr(methods[name], "__name__", None) == expected
++           for name, expected in plato_names.items()):
++        from copy import copy
++        result = copy(clip)
++        if result is clip or any(getattr(result, name) is not methods[name]
++                                 for name in plato_names):
++            raise RuntimeError("H3 text stage: cannot preserve Plato's Key closures")
++        encode = clip.encode_from_tokens_scheduled
++        logging.info("H3 text stage: preserving Plato's Key CLIP closures and patcher")
++    else:
++        result = clip.clone()
++        encode = result.encode_from_tokens_scheduled
+ 
+     def staged_encode(*args, **kwargs):
+         management.unload_all_models()

@@ -10,9 +10,9 @@ Design: add optional preview_max_frames (default 24, zero means all); select eve
 
 Actual diff and upstream source are not published in this initial snapshot. H3 Relay root license is GPLv3 in the reviewed local archive; review license obligations and preserve notices before distributing modified source. No blanket MIT license is assigned to upstream or mixed code here.
 
-## P02 — future TextMemory/Plato interoperability
+## P02 — experimental TextMemory/Plato interoperability (G5)
 
-Not implemented. Preserve instance-level CLIP adapter wrappers and correct clone identity while retaining staged unload behavior; add compatibility regression tests. Do not overwrite current working bypass.
+[Candidate diff](G5/H3Relay_TextMemory_Plato_G5.patch), under the upstream GPL-3.0 license ([LICENSE](G5/LICENSE)). Based on H3 Relay e2a7665, with Plato f48530f and ComfyUI v0.46.0 audited. Keep the exact adapter closures and original patcher on a shallow copy; native CLIP retains its existing clone path. Scoped to the direct native H3 consumer, not arbitrary subsequent CLIP clones or concurrent mutation. CPU tests passed (4 new, 2 upstream). Operator PC/GPU application is pending; see [G5](../experiments/G5.md). Keep working bypass until patch is verified. The local downloadable package includes a hash-guarded installer and rollback; never overwrite unrelated changes.
 
 ## P03 — future output accumulation
 

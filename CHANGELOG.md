@@ -1,5 +1,11 @@
 # Research changelog
 
+## 2026-11-29 — G4 results and G5 patch candidate
+- G4 completed 12 windows / 96 steps in 5h43m51s. Severe W3 slowdown recurred; visual drift and unwanted motion remain.
+- Recomputed G4 telemetry from event and GPU logs; source mask recovery count zero.
+- Audited Plato's Key f48530f, ComfyUI v0.46.0 and H3 Relay e2a7665; prepared minimal TextMemory compatibility diff with preserved closure ownership and native fallback.
+- Six CPU contract tests passed on the archived source; apply, repeated apply, rollback and unknown-file refusal tested locally. No operator PC application or GPU verification yet.
+
 ## 2026-11-29 — initial public documentation
 - Archived November 25–29 research in English; preserved observations, failures and open questions.
 - G3 completed 12 windows and 96 steps; derived metrics published; quality failure retained.

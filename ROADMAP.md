@@ -6,15 +6,20 @@
 - [x] Add integrated AIMDO diagnostics locally.
 - [x] Compare 17/14/12 GiB and async streams.
 - [x] Record G3 complete one-minute performance result and failed quality criterion.
-- [ ] G4: validate 4B Vision adapter with matching source/seed/prompt and no other intentional settings changes; note node version change.
+- [x] G4: record completed 4B Vision-configured run; strict A/B and quality acceptance not established.
+- [x] G5: audit TextMemory clone conflict; prepare narrow patch and pass six CPU contract tests.
+- [ ] G5: apply safely on operator PC, enable TextMemory, validate with short matched bypass control.
 - [ ] Separate first-frame fixed-outfit prompt test; verify no invented motion.
-- [ ] If 4B Vision inadequate, test 9B INT8 Vision.
+- [ ] G6: isolate reference-angle influence on source motion.
+- [ ] G7: isolate history-related quality drift.
+- [ ] G8: compare Director Cut Studio's long-duration processing approach.
+- [ ] G9: if necessary, evaluate 9B INT8 Vision.
 
 ## After current test
 - [ ] Quantify conditioning lengths, vision tokens and memory footprint.
 - [ ] Diagnose history drift using controlled comparisons.
 - [ ] Improve SAM3 reacquisition and contiguous loss recovery.
-- [ ] Resolve TextMemory/Plato clone compatibility.
+- [ ] Confirm TextMemory/Plato compatibility on real GPU and quantify memory impact.
 - [ ] Profile final host RAM minimum and incremental output storage.
 - [ ] Publish reviewed sanitized workflows, diagnostic code and patches with correct upstream licensing.
 - [ ] Replicate stable throughput on additional sources and cold/warm starts.

@@ -28,3 +28,7 @@ Preserve the original movements, pose sequence, timing, background and camera mo
 Only the clothing appearance is different.
 ```
 Avoid action-oriented phrasing that invites a dressing event. Do not assume a negative-prompt string is effective at CFG=1 or that this prompt guarantees behavior. Store exact prompts and fixed seeds for future authorized test media.
+
+## G4 result and G5 candidate (2026-11-29)
+
+G4 completed but the severe transfer signature recurred in W3. See [G4](../experiments/G4.md). Absence of the text-only warning is not sufficient to prove that vision tags were emitted or that their projection was applied. The operator observed unwanted source-motion deviation and progressive contrast/texture drift. The G5 candidate preserves the audited adapter closures and original patcher via a shallow copy, rather than cloning away instance overrides. See [G5](../experiments/G5.md); no real GPU validation or operator application yet.

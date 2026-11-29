@@ -4,15 +4,17 @@ Independent, ongoing research into long-duration MiniMax H3 video editing on con
 
 ## Current milestone — 2026-11-29
 
-On an RTX 4070 12 GB with 64 GB system RAM, experiment G3 completed a 60-second, 736 × 1344, 24 fps video in **4 h 1 min 49 s**, with all 12 windows and 96 sampling steps completed. The run used Qwen3.5 4B with a text-only Plato's Key adapter and bypassed H3RelayTextMemory. Sustained low-power/high-PCIe stalls did not recur, although transient low-power samples remained. Output quality did not pass: the operator reported progressive degradation and an unintended clothing-change action. G4 (4B Vision adapter) is configured but not yet validated.
+On an RTX 4070 12 GB with 64 GB system RAM, experiment G3 completed a 60-second, 736 × 1344, 24 fps video in **4 h 1 min 49 s**, with all 12 windows and 96 sampling steps completed. The run used Qwen3.5 4B with a text-only Plato's Key adapter and bypassed H3RelayTextMemory. Sustained low-power/high-PCIe stalls did not recur, although transient low-power samples remained. Output quality did not pass: the operator reported progressive degradation and an unintended clothing-change action. G4 (4B Vision configuration) completed in **5 h 43 min 51 s**; a severe W3 stall recurred, and qualitative issues persisted. G5 is an experimental TextMemory compatibility patch with CPU contract tests passed and GPU validation pending.
 
 Earlier 30-second runs took 5 h 32 min and 6 h 40 min; one was stopped after 7 h 52 min. These are **not controlled speedup ratios**, because source material, settings and cache state differ.
 
 | Document | Purpose |
 | --- | --- |
 | [HANDOVER](HANDOVER.md) | Resume research in a new session |
-| [Experiment register](experiments/README.md) | All runs A–G4, including failures |
+| [Experiment register](experiments/README.md) | All runs A–G5, including failures |
 | [G3 measurements](experiments/G3.md) | Completed one-minute test and limitations |
+| [G4 measurements](experiments/G4.md) | Vision run and recurring stall |
+| [G5 compatibility](experiments/G5.md) | Narrow patch, validation plan and limitations |
 | [G3 CSV](experiments/G3-sampler-metrics.csv) | Derived per-window telemetry |
 | [Environment](docs/hardware-environment.md) | Versions and configuration |
 | [Memory and AIMDO](docs/memory-management.md) | Code audit, observations, open hypotheses |
@@ -27,6 +29,6 @@ Earlier 30-second runs took 5 h 32 min and 6 h 40 min; one was stopped after 7 h
 
 ## Scope and publication
 
-Only technical documentation and derived measurements are published in this initial snapshot. Raw consoles, source/reference media, identifying paths and unreviewed third-party code are excluded. Original files are kept locally. Upstream code and model weights retain their own licenses. Contributions and reproducible reports are welcome; distinguish measurements from hypotheses, and use media you have permission to edit.
+Technical documentation, derived measurements and the narrow experimental G5 source diff are published. The patch is subject to upstream GPL-3.0 terms; see its accompanying license. Raw consoles, source/reference media, identifying paths and unreviewed third-party code are excluded. Original files are kept locally. Upstream code and model weights retain their own licenses. Contributions and reproducible reports are welcome; distinguish measurements from hypotheses, and use media you have permission to edit.
 
 Upstream: [H3 Relay](https://github.com/akatz-ai/h3-relay), [ComfyUI](https://github.com/Comfy-Org/ComfyUI), [AIMDO](https://github.com/Comfy-Org/comfy-aimdo), [Plato's Key](https://github.com/alisson-anjos/ComfyUI-H3-Text-Encoders).
