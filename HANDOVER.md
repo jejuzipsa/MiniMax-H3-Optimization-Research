@@ -2,7 +2,11 @@
 
 Read this document first when resuming the investigation. Then read the linked experiment and topic files. This is the current state, not a request to reinstall or reset the environment.
 
-## Active experiment: G6 preparation — G5 completed
+## Status update — 2026-12-01 (KST)
+
+G6 executed; net benefit inconclusive. G7 remains an open qualitative observation. G8-A/B completed short-source timing runs; G8-C/D were interrupted before the first completed step. See [G6](experiments/G6.md), [G7](experiments/G7.md), and [G8](experiments/G8.md). The 32B short-source run used the native encoder with Plato bypassed. Longer-window observations do not establish a supported limit. The historical configuration below is retained for provenance, not a new setup instruction. Existing patches are unchanged.
+
+## Historical snapshot: G6 preparation — G5 completed
 
 G3 finished successfully (performance), but failed qualitative acceptance. The operator has already pulled Plato's Key from bc22f5b to f48530f (fast-forward) and selected the new experimental 4B Vision key. G4 completed in 5h43m51s, all 12 windows and 96 steps, but W3 stalled and the operator reported unwanted motion and progressive contrast/texture drift. The G5 TextMemory compatibility patch was successfully installed on the operator's PC on Nov 30; original hash matched, backup retained, and all four installer CPU tests passed. G5 subsequently completed all 12 windows / 96 steps in 4h32m33s; no comparable sustained severe stall, but quality concerns persist. See G5 report. See [G4](experiments/G4.md) and [G5](experiments/G5.md).
 
@@ -16,7 +20,7 @@ Current intended configuration:
 - SAM3 track threshold restored to 0.50; initial detect threshold 0.35, refinement 2, max_objects 1, detect_interval 1. Preview limit 24, expansion 24 px, allow_empty_masks false.
 - Use the integrated workflow, not the previously rejected standalone tracking workflow.
 
-## Next action
+## Historical next action (superseded by status update above)
 
 G5 completed. Keep existing patches and settings. Investigate G6 H3 Memory Optimization with dense attention using a matched ordinary authorized video-editing control. Do not add sparse attention, residency limiter, or step-count changes. Quality and performance both matter. Encoder causality not established; retain separate investigations.
 

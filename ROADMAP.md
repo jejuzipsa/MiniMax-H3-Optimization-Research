@@ -11,9 +11,9 @@
 - [x] G5: install on operator PC and pass four CPU contract tests.
 - [x] G5: restart, enable TextMemory, complete full 60s GPU run (12 windows / 96 steps); quality concerns remain.
 - [ ] Separate first-frame fixed-outfit prompt test; verify no invented motion.
-- [ ] G6: evaluate H3 Memory Optimization alone with dense attention (Zironic/H3-Optimizations); no residency limiter.
-- [ ] G7: isolate history-related quality drift.
-- [ ] G8: isolate reference-angle influence on source motion.
+- [x] G6: record completed Memory Optimization execution; net benefit inconclusive.
+- [ ] G7: temporal quality drift observations recorded; causal investigation open.
+- [x] G8: record completed encoder timing comparison and two interrupted longer-window observations; no controlled causal conclusion.
 - [ ] G9: compare sparse attention separately, with quality checks.
 - [ ] G10: evaluate 4–6 step Turbo separately.
 - [ ] Later: compare Director Cut Studio and, if necessary, 9B INT8 Vision.

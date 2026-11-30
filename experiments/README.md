@@ -21,6 +21,11 @@ Times are elapsed wall times unless otherwise specified. Sampler times exclude p
 | G4 | 4B Vision key, node update f48530f | 1440 | 5h43m51s complete; W3 stall; qualitative failure |
 | G5 | TextMemory compatibility patch active | 1440 | 4h32m33s complete; no comparable severe stall; qualitative concerns persist |
 | G6 | Memory Optimization | 1440 | 4h35m22s complete; concurrent desktop playback reported; net benefit inconclusive |
+| G7 | Temporal drift observations | historical | Qualitative report; cause unverified; investigation open |
+| G8-A | 4B short-source timing | 243 | 30m10.54s complete |
+| G8-B | 32B short-source timing | 243 | 40m43.35s complete; cold/warm confound |
+| G8-C | Longer-window observation | 361 | W1 0/8; forced termination reported |
+| G8-D | Longer-window observation | 361 | 13m29.60s interrupted; W1 0/8 |
 
 ## Completed / interrupted sampling times (minutes)
 
