@@ -20,6 +20,7 @@ Times are elapsed wall times unless otherwise specified. Sampler times exclude p
 | G3c | 4B text-only key + TextMemory bypass, track restored 0.50 | 1440 | 4h01m49s complete; qualitative failure |
 | G4 | 4B Vision key, node update f48530f | 1440 | 5h43m51s complete; W3 stall; qualitative failure |
 | G5 | TextMemory compatibility patch active | 1440 | 4h32m33s complete; no comparable severe stall; qualitative concerns persist |
+| G6 | Memory Optimization | 1440 | 4h35m22s complete; concurrent desktop playback reported; net benefit inconclusive |
 
 ## Completed / interrupted sampling times (minutes)
 
