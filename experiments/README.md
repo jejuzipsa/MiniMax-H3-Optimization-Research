@@ -19,7 +19,7 @@ Times are elapsed wall times unless otherwise specified. Sampler times exclude p
 | G3a/b | 4B encoder, missing key then TextMemory clone conflict | 1440 | conditioning shape errors |
 | G3c | 4B text-only key + TextMemory bypass, track restored 0.50 | 1440 | 4h01m49s complete; qualitative failure |
 | G4 | 4B Vision key, node update f48530f | 1440 | 5h43m51s complete; W3 stall; qualitative failure |
-| G5 | TextMemory compatibility patch candidate | short control planned | CPU tests passed; GPU pending |
+| G5 | TextMemory compatibility patch active | 1440 | 4h32m33s complete; no comparable severe stall; qualitative concerns persist |
 
 ## Completed / interrupted sampling times (minutes)
 
@@ -37,6 +37,7 @@ Times are elapsed wall times unless otherwise specified. Sampler times exclude p
 | G2b | 21.51 | 32.43 | 54.98 | 2.92* | — | — |
 | G3c | 11.18 | 19.24 | 19.25 | 19.61 | 21.00 | 19.04 |
 | G4 | 15.51 | 24.89 | 65.17 | 22.66 | 22.19 | 24.98 |
+| G5 | 13.18 | 22.18 | 20.18 | 19.80 | 21.14 | 21.15 |
 
 * interrupted, not comparable as a completed window. G3 continues through W12; see [G3](G3.md).
 

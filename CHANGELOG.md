@@ -1,5 +1,11 @@
 # Research changelog
 
+## 2026-11-30 — G5 full GPU run
+- Completed 60s source, 12 windows / 96 steps in 4h32m33s; verified 12 before/after encode release pairs.
+- G4 W3 severe stall did not recur in this run; 20.74% lower observed wall time, not controlled causal attribution.
+- Operator reports persistent unwanted motion and contrast drift; no quality acceptance.
+- Keep G5 patch; next G6 dense memory-optimization investigation.
+
 ## 2026-11-30 — G5 installation confirmed
 - Operator PowerShell installer matched original SHA256, applied only text_memory.py, retained backup and passed all four CPU contract tests.
 - Restart and real-model GPU validation pending; no performance claims yet.

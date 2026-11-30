@@ -9,7 +9,7 @@
 - [x] G4: record completed 4B Vision-configured run; strict A/B and quality acceptance not established.
 - [x] G5: audit TextMemory clone conflict; prepare narrow patch and pass six CPU contract tests.
 - [x] G5: install on operator PC and pass four CPU contract tests.
-- [ ] G5: restart, enable TextMemory, validate with short matched bypass control.
+- [x] G5: restart, enable TextMemory, complete full 60s GPU run (12 windows / 96 steps); quality concerns remain.
 - [ ] Separate first-frame fixed-outfit prompt test; verify no invented motion.
 - [ ] G6: evaluate H3 Memory Optimization alone with dense attention (Zironic/H3-Optimizations); no residency limiter.
 - [ ] G7: isolate history-related quality drift.
@@ -22,7 +22,8 @@
 - [ ] Quantify conditioning lengths, vision tokens and memory footprint.
 - [ ] Diagnose history drift using controlled comparisons.
 - [ ] Improve SAM3 reacquisition and contiguous loss recovery.
-- [ ] Confirm TextMemory/Plato compatibility on real GPU and quantify memory impact.
+- [x] Confirm TextMemory/Plato execution on real GPU in G5.
+- [ ] Replicate controlled comparison and quantify memory impact.
 - [ ] Profile final host RAM minimum and incremental output storage.
 - [ ] Publish reviewed sanitized workflows, diagnostic code and patches with correct upstream licensing.
 - [ ] Replicate stable throughput on additional sources and cold/warm starts.
